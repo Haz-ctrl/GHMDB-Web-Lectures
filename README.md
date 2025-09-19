@@ -1,0 +1,3 @@
+# GHMDB Web Lectures
+
+This repository contains a full archive of all the lecture notes on Web Development for the GHMDB project between George and Hashim. More notes will be added as time goes on...

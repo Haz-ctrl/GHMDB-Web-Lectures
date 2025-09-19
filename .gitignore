@@ -1,0 +1,23 @@
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python (if you ever generate scripts/notebooks for notes)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.ipynb_checkpoints
+
+# Node (if you experiment with JS tooling later)
+node_modules/
+
+# Misc
+*.log
+*.tmp
