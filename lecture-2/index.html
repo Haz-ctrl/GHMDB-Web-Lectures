@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-overlay: rgba(20, 12, 30, 0.5);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --ink: #2b2b2b;
+      --white: #ffffff;
+      --black: #000000;
+      --accent: #a855f7; /* violet */
+      --accent-2: #f59e0b; /* amber */
+      --gold: #d4af37;
+    }
+
+    /* Page background: full-bleed photo + dim overlay for readability */
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1600&auto=format&fit=crop'); /* balloons */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient( to bottom right, rgba(9, 5, 20, 0.55), var(--bg-overlay) );
+      z-index: 0;
+    }
+
+    /* Layout wrapper */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 3vw, 32px);
+    }
+
+    /* Card with a fancy border */
+    .card {
+      width: min(900px, 100%);
+      background: var(--card-bg);
+      border-radius: 22px;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      /* gilded border */
+      border: 8px solid transparent;
+      border-image: linear-gradient(45deg, var(--gold), #ffd166, #fff3b0, var(--gold)) 1;
+      position: relative;
+      overflow: clip;
+    }
+    /* dotted offset outline for extra flair */
+    .card::after {
+      content: "";
+      position: absolute; inset: 12px;
+      border-radius: 16px;
+      border: 2px dotted rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+
+    header {
+      padding: clamp(18px, 3vw, 28px) clamp(18px, 4vw, 38px);
+      text-align: center;
+      background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.2));
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 3.5vw, 3.25rem);
+      line-height: 1.1;
+      margin: 2px 0 6px;
+      letter-spacing: 0.5px;
+      background: linear-gradient( 90deg, var(--accent), var(--accent-2) );
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+      animation: titleFloat 4.5s ease-in-out infinite;
+    }
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px clamp(16px, 4vw, 40px) 18px;
+    }
+    nav a {
+      --_pad: 10px 14px;
+      display: inline-block;
+      padding: var(--_pad);
+      border-radius: 999px;
+      text-decoration: none;
+      color: #1f2937;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease;
+      font-weight: 600;
+    }
+    nav a::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(120px 50px at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.7), transparent 60%);
+      opacity: 0; transition: opacity .25s ease;
+      pointer-events: none;
+    }
+    nav a:hover { transform: translateY(-2px); }
+    nav a:hover::after { opacity: 1; }
+
+    /* Main content sections */
+    .content {
+      padding: clamp(18px, 3.2vw, 36px) clamp(18px, 4vw, 42px) 42px;
+      display: grid;
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      padding: clamp(14px, 2.5vw, 24px);
+      animation: fadeUp .7s both;
+    }
+    .panel h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    }
+    .panel p { margin: 0.25rem 0 0; }
+
+    /* Message panel: placeholder elements he can customise */
+    .message-box {
+      display: grid; gap: 10px;
+    }
+    .message-box textarea {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      padding: 12px 14px;
+      font: inherit; resize: vertical;
+      background: #fffdf8;
+    }
+    .message-box .hint {
+      font-size: 0.9rem; opacity: 0.7;
+    }
+
+    /* Simple responsive photo grid stub */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .grid img {
+      width: 100%; height: 140px; object-fit: cover; border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      transition: transform .25s ease;
+    }
+    .grid img:hover { transform: translateY(-3px) scale(1.02); }
+
+    footer {
+      text-align: center; padding: 18px; color: #111827; opacity: 0.9;
+      font-size: 0.95rem;
+    }
+    footer a { color: inherit; }
+
+    /* Keyframes */
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Respect users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* Small devices: slightly larger base text, tighter paddings already handled by clamps */
+    @media (max-width: 520px) {
+      body { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1 class="title">Happy Birthday! 🎉</h1>
+        <p class="subtitle">A tiny site made with love (and a sprinkle of CSS ✨)</p>
+      </header>
+
+      <nav aria-label="Sections" id="top-nav">
+        <a href="#message">Message</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#memories">Memories</a>
+        <a href="#surprise">Surprise</a>
+      </nav>
+
+      <main class="content">
+        <!-- MESSAGE SECTION (he can edit this text or keep the textarea to draft) -->
+        <section class="panel" id="message">
+          <h2>🎂 Birthday Message</h2>
+          <p class="hint">Write a heartfelt message below (you can later replace this textarea with styled paragraphs).</p>
+          <div class="message-box">
+            <textarea placeholder="Write something sweet… (Tip: break into small paragraphs so it wraps nicely on mobile)"></textarea>
+          </div>
+        </section>
+
+        <!-- GALLERY SECTION (stub images – encourage him to replace links with their own) -->
+        <section class="panel" id="gallery">
+          <h2>📸 Little Gallery</h2>
+          <p class="hint">Swap these images with your own favourites. They automatically wrap on phones.</p>
+          <div class="grid">
+            <img alt="Balloons" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop" />
+            <img alt="Cake" src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop" />
+            <img alt="Confetti" src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=800&auto=format&fit=crop" />
+            <img alt="Candles" src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?q=80&w=800&auto=format&fit=crop" />
+          </div>
+        </section>
+
+        <!-- MEMORIES SECTION (example list – replace with their story) -->
+        <section class="panel" id="memories">
+          <h2>📝 Memories</h2>
+          <ul>
+            <li>Our first coffee at the café ☕</li>
+            <li>That movie marathon 🎬</li>
+            <li>Walk by the river 🌅</li>
+          </ul>
+        </section>
+
+        <!-- SURPRISE SECTION (CTA – could link to a hidden page or a video) -->
+        <section class="panel" id="surprise">
+          <h2>🎁 A Tiny Surprise</h2>
+          <p>Click the button to reveal a little confetti pop! (Just for demo - you can swap with a private video or a note.)</p>
+          <p>
+            <button id="confettiBtn" style="
+              font-weight: 700; border: 0; padding: 10px 16px; border-radius: 999px;
+              box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+              background: linear-gradient(90deg, var(--accent), var(--accent-2));
+              color: white; cursor: pointer;">Pop Confetti 🎊</button>
+          </p>
+          <div id="confettiLayer" aria-hidden="true"></div>
+        </section>
+      </main>
+
+      <footer>
+        <small>Built with ❤️ using HTML & CSS.</small>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Hover sheen for nav buttons
+    document.getElementById('top-nav').addEventListener('pointermove', (e) => {
+      const t = e.target.closest('a');
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      t.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+
+    // Lightweight confetti effect (no libraries)
+    const btn = document.getElementById('confettiBtn');
+    const layer = document.getElementById('confettiLayer');
+    Object.assign(layer.style, {
+      position: 'relative', height: '0px'
+    });
+
+    function popConfetti() {
+      const N = 60;
+      for (let i = 0; i < N; i++) {
+        const s = document.createElement('span');
+        const size = 6 + Math.random() * 8;
+        s.style.position = 'absolute';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = '-10px';
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.borderRadius = Math.random() > 0.6 ? '50%' : '8%';
+        s.style.background = ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#a855f7'][Math.floor(Math.random()*5)];
+        s.style.transform = `rotate(${Math.random()*360}deg)`;
+        s.style.opacity = '0.95';
+        s.style.pointerEvents = 'none';
+        layer.appendChild(s);
+        const dx = (Math.random() - 0.5) * 140; // drift
+        s.animate([
+          { transform: s.style.transform + ' translate(0,-10px)', opacity: 1 },
+          { transform: s.style.transform + ` translate(${dx}px, 120px)` , opacity: 0 }
+        ], { duration: 1200 + Math.random()*800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' })
+        .onfinish = () => s.remove();
+      }
+    }
+    btn.addEventListener('click', popConfetti);
+  </script>
+</body>
+</html>
